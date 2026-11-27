@@ -28,51 +28,48 @@
       <main id="main" class="page">
 
         <h1 class="display display--page" data-glyphs="Verba">Verba: латинські слова</h1>
-        <p class="lede"><span data-count="words">1300</span> латинських слів за темами. Перші <span data-count="corewords">300</span> найвідоміші: від <span class="la" lang="la">homo</span> до <span class="la" lang="la">nunc</span>. Решта розширює словник: професії, право, релігія, тварини, дієслова, службові слова. Біля кожного — значення й українські слова, що від нього походять. Відмічайте вивчене: зарубки зберігаються в цьому браузері.</p>
+        <p class="lede">Латинські слова за темами: значення й українські слова, що від них походять. Почніть із 300 найвідоміших, а потім відкрийте весь словник (<span data-count="words">1271</span> слів). Прогрес зберігається в цьому браузері.</p>
 
         <noscript><p class="muted">Для списку слів потрібен JavaScript.</p></noscript>
 
-        <div class="tally-wrap">
-          <ul class="tally" id="tally" aria-hidden="true"></ul>
-          <p class="tally-label" id="tallyLabel" aria-live="polite"></p>
-        </div>
+        <p class="tally-label" id="tallyLabel" aria-live="polite"></p>
 
         <div class="toolbar">
-          <div class="search" role="search">
-            <label class="sr-only" for="q">Пошук слова</label>
-            <input class="field" id="q" type="search" placeholder="Пошук: латинське слово, значення або споріднене слово" autocomplete="off">
+          <div class="bar">
+            <div class="search" role="search">
+              <label class="sr-only" for="q">Пошук слова</label>
+              <input class="field" id="q" type="search" placeholder="Пошук слова" autocomplete="off">
+            </div>
+            <label class="sr-only" for="topic">Тема</label>
+            <select class="field select" id="topic"></select>
           </div>
-          <div class="chips" id="chips" role="group" aria-label="Тема"></div>
-          <div class="options">
-            <div class="grp"><span id="lblSet">Набір слів</span>
-              <div class="seg" role="group" aria-labelledby="lblSet">
-                <button type="button" data-k="set" data-v="all" aria-pressed="true">Усі</button>
-                <button type="button" data-k="set" data-v="core" aria-pressed="false">Основні 300</button>
-                <button type="button" data-k="set" data-v="extra" aria-pressed="false">Додаткові</button>
-              </div>
+          <div class="bar">
+            <div class="seg" role="group" aria-label="Скільки слів показувати">
+              <button type="button" data-k="set" data-v="core" aria-pressed="true">Основні 300</button>
+              <button type="button" data-k="set" data-v="all" aria-pressed="false">Усі слова</button>
             </div>
-            <div class="grp"><span id="lblStatus">Показати</span>
-              <div class="seg" role="group" aria-labelledby="lblStatus">
-                <button type="button" data-k="status" data-v="all" aria-pressed="true">Усі</button>
-                <button type="button" data-k="status" data-v="learning" aria-pressed="false">Вивчаю</button>
-                <button type="button" data-k="status" data-v="learned" aria-pressed="false">Вивчено</button>
-              </div>
-            </div>
-            <div class="grp"><span id="lblSort">Порядок</span>
-              <div class="seg" role="group" aria-labelledby="lblSort">
-                <button type="button" data-k="sort" data-v="topic" aria-pressed="true">За темами</button>
-                <button type="button" data-k="sort" data-v="alpha" aria-pressed="false">За абеткою</button>
-                <button type="button" data-k="sort" data-v="random" aria-pressed="false">Випадково</button>
-              </div>
-            </div>
-            <div class="grp"><span id="lblVeil">Переклад</span>
-              <div class="seg" role="group" aria-labelledby="lblVeil">
-                <button type="button" data-k="veil" data-v="false" aria-pressed="true">Показано</button>
-                <button type="button" data-k="veil" data-v="true" aria-pressed="false">Самоперевірка</button>
-              </div>
-            </div>
-            <button class="btn" id="shuffle" type="button" hidden>Перемішати</button>
+            <button class="btn" type="button" data-k="veil" aria-pressed="false">Самоперевірка</button>
           </div>
+          <details class="more">
+            <summary>Ще параметри</summary>
+            <div class="options">
+              <div class="grp"><span id="lblStatus">Показати</span>
+                <div class="seg" role="group" aria-labelledby="lblStatus">
+                  <button type="button" data-k="status" data-v="all" aria-pressed="true">Усі</button>
+                  <button type="button" data-k="status" data-v="learning" aria-pressed="false">Вивчаю</button>
+                  <button type="button" data-k="status" data-v="learned" aria-pressed="false">Вивчено</button>
+                </div>
+              </div>
+              <div class="grp"><span id="lblSort">Порядок</span>
+                <div class="seg" role="group" aria-labelledby="lblSort">
+                  <button type="button" data-k="sort" data-v="topic" aria-pressed="true">За темами</button>
+                  <button type="button" data-k="sort" data-v="alpha" aria-pressed="false">За абеткою</button>
+                  <button type="button" data-k="sort" data-v="random" aria-pressed="false">Випадково</button>
+                </div>
+              </div>
+              <button class="btn" id="shuffle" type="button" hidden>Перемішати</button>
+            </div>
+          </details>
         </div>
 
         <div id="list"></div>

@@ -571,8 +571,18 @@ table.rules td.ex { font-family: var(--f-latin); font-size: 1.08rem; }
 
 /* ——— Тексти ——— */
 
-.toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; margin: 2rem 0 1.4rem; }
-.toolbar .search { max-width: 34rem; }
+.toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; margin: 1.6rem 0 1.4rem; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; }
+.bar .search { flex: 1 1 16rem; max-width: 34rem; }
+.bar .inline { color: var(--scratch-3); font-size: 0.95rem; }
+.select { flex: 0 1 17rem; width: auto; max-width: 100%; cursor: pointer; }
+.select--sm { flex: 0 0 auto; }
+.select option { background: var(--wax); color: var(--scratch); }
+details.more > summary { display: inline-block; padding: 0.3rem 0; color: var(--scratch-2); font-size: 0.95rem; cursor: pointer; }
+details.more > summary:hover { color: var(--scratch); }
+details.more[open] > summary { margin-bottom: 0.7rem; }
+.tally-label { margin: 1.4rem 0 0; color: var(--scratch-2); font-size: 1.02rem; }
+.tally-label b { color: var(--scratch); font-variant-numeric: tabular-nums; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .chip {
   padding: 0.4rem 0.85rem;
@@ -676,13 +686,6 @@ table.rules td.ex { font-family: var(--f-latin); font-size: 1.08rem; }
 
 /* ——— Слова ——— */
 
-.tally-wrap { margin: 2rem 0 0; }
-.tally { display: flex; flex-wrap: wrap; margin: 0 0 0.5rem; padding: 0; list-style: none; max-width: 56rem; }
-.tally li { width: 2px; height: 13px; margin: 0 2px 4px 0; border-radius: 1px; background: var(--rule-2); transition: background-color 0.3s; }
-.tally li:nth-child(5n) { margin-right: 7px; }
-.tally li.on { background: var(--scratch); box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.7); }
-.tally-label { margin: 0; color: var(--scratch-2); font-size: 1rem; }
-.tally-label b { color: var(--scratch); font-variant-numeric: tabular-nums; }
 
 .wgroup { margin-top: clamp(2rem, 4vw, 3rem); }
 .wgroup > h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 0.3rem; font: 600 1.35rem/1.2 var(--f-latin); }

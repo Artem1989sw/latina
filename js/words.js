@@ -1,4 +1,4 @@
-/* Слова: 300 слів за темами, пошук, фільтри, самоперевірка, відмітки про вивчене. */
+/* Слова: словник за темами, пошук, самоперевірка, відмітки про вивчене. */
 (function () {
   "use strict";
   var L = window.Latina, $ = L.$, esc = L.esc;
@@ -17,23 +17,25 @@
 
   var learned = {};
   L.store.get("learned", []).forEach(function (id) { learned[id] = true; });
-  var prefs = L.store.get("wprefs", { veil: false, sort: "topic", status: "all", set: "all" });
-  prefs.set = prefs.set || "all";
+  var saved = L.store.get("wprefs", {});
+  // за замовчуванням показуємо 300 основних слів: так простіше почати
+  var prefs = { veil: !!saved.veil, sort: saved.sort || "topic", status: saved.status || "all", set: saved.set === "all" ? "all" : "core" };
   var state = { q: "", cat: "all", seed: 1 };
   var revealed = {};
 
-  var elList = $("#list"), elChips = $("#chips"), elQ = $("#q"), elTally = $("#tally"), elLabel = $("#tallyLabel"), elShuffle = $("#shuffle");
+  var elList = $("#list"), elTopic = $("#topic"), elQ = $("#q"), elLabel = $("#tallyLabel"), elShuffle = $("#shuffle");
 
-  /* ——— зарубки прогресу ——— */
-  elTally.innerHTML = all.map(function (w) { return '<li data-id="' + w.id + '"' + (learned[w.id] ? ' class="on"' : "") + "></li>"; }).join("");
-  function updateTally() {
-    var n = 0;
-    Array.prototype.forEach.call(elTally.children, function (li) {
-      var on = !!learned[li.getAttribute("data-id")];
-      li.classList.toggle("on", on);
-      if (on) n++;
+  function inSet(w) { return prefs.set === "all" || w.core; }
+
+  /* ——— прогрес ——— */
+  function updateLabel() {
+    var n = 0, done = 0;
+    all.forEach(function (w) {
+      if (!inSet(w)) return;
+      n++;
+      if (learned[w.id]) done++;
     });
-    elLabel.innerHTML = "Вивчено <b>" + n + "</b> з <b>" + all.length + "</b>";
+    elLabel.innerHTML = "Вивчено <b>" + done + "</b> з <b>" + n + "</b>";
   }
 
   /* ——— допоміжне ——— */
@@ -54,8 +56,7 @@
   function visible() {
     var q = state.q.trim().toLowerCase();
     return all.filter(function (w) {
-      if (prefs.set === "core" && !w.core) return false;
-      if (prefs.set === "extra" && w.core) return false;
+      if (!inSet(w)) return false;
       if (state.cat !== "all" && w.cat !== state.cat) return false;
       if (prefs.status === "learned" && !learned[w.id]) return false;
       if (prefs.status === "learning" && learned[w.id]) return false;
@@ -82,7 +83,7 @@
     var list = visible();
     elShuffle.hidden = prefs.sort !== "random";
     if (!list.length) {
-      elList.innerHTML = '<p class="noresult">Нічого не знайдено. Змініть пошук або фільтри.</p>';
+      elList.innerHTML = '<p class="noresult">Нічого не знайдено. Змініть пошук або тему.</p>';
       return;
     }
     if (prefs.sort === "topic") {
@@ -102,41 +103,37 @@
     }
   }
 
-  /* ——— теми ——— */
-  function inSet(c) { return prefs.set === "all" || (prefs.set === "core" ? c.core : !c.core); }
-  function renderChips() {
-    var cats = CATS.filter(inSet);
+  /* ——— теми (випадаючий список) ——— */
+  function renderTopics() {
+    var cats = CATS.filter(function (c) { return prefs.set === "all" || c.core; });
     var total = 0;
     cats.forEach(function (c) { total += c.items.length; });
-    var html = '<button type="button" class="chip" data-c="all" aria-pressed="' + (state.cat === "all") + '">Усі<small>' + total + "</small></button>";
-    cats.forEach(function (c) {
-      html += '<button type="button" class="chip" data-c="' + c.id + '" aria-pressed="' + (state.cat === c.id) + '">' + esc(c.name) + "<small>" + c.items.length + "</small></button>";
-    });
-    elChips.innerHTML = html;
+    elTopic.innerHTML = '<option value="all">Усі теми (' + total + ")</option>" + cats.map(function (c) {
+      return '<option value="' + c.id + '">' + esc(c.name) + " (" + c.items.length + ")</option>";
+    }).join("");
+    if (!cats.some(function (c) { return c.id === state.cat; })) state.cat = "all";
+    elTopic.value = state.cat;
   }
-  elChips.addEventListener("click", function (e) {
-    var b = e.target.closest(".chip");
-    if (!b) return;
-    state.cat = b.getAttribute("data-c");
-    renderChips();
-    render();
-  });
+  elTopic.addEventListener("change", function () { state.cat = elTopic.value; render(); });
 
   /* ——— керування ——— */
-  function syncSeg() {
-    Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (b) {
-      b.setAttribute("aria-pressed", String(String(prefs[b.getAttribute("data-k")]) === b.getAttribute("data-v")));
+  function syncControls() {
+    Array.prototype.forEach.call(document.querySelectorAll(".toolbar button[data-k]"), function (b) {
+      var k = b.getAttribute("data-k");
+      var on = k === "veil" ? prefs.veil : prefs[k] === b.getAttribute("data-v");
+      b.setAttribute("aria-pressed", String(on));
     });
   }
-  document.querySelector(".options").addEventListener("click", function (e) {
+  document.querySelector(".toolbar").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-k]");
     if (!b) return;
-    var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
-    prefs[k] = v === "true" ? true : v === "false" ? false : v;
-    if (k === "veil") revealed = {};
-    if (k === "set") { state.cat = "all"; renderChips(); }
+    var k = b.getAttribute("data-k");
+    if (k === "veil") { prefs.veil = !prefs.veil; revealed = {}; }
+    else prefs[k] = b.getAttribute("data-v");
+    if (k === "set") { state.cat = "all"; renderTopics(); }
     L.store.set("wprefs", prefs);
-    syncSeg();
+    syncControls();
+    updateLabel();
     render();
   });
   elShuffle.addEventListener("click", function () { state.seed = (state.seed * 7 + 13) % 100003; render(); });
@@ -149,15 +146,13 @@
     var id = cb.getAttribute("data-id");
     if (cb.checked) learned[id] = true; else delete learned[id];
     L.store.set("learned", Object.keys(learned));
-    var row = cb.closest(".word");
-    row.classList.toggle("done", cb.checked);
-    updateTally();
+    cb.closest(".word").classList.toggle("done", cb.checked);
+    updateLabel();
     if (prefs.status !== "all") setTimeout(render, 350);
   });
 
   function unveil(row) {
-    var id = row.id;
-    revealed[id] = true;
+    revealed[row.id] = true;
     Array.prototype.forEach.call(row.querySelectorAll(".veil"), function (el) {
       el.classList.remove("veil");
       el.removeAttribute("tabindex");
@@ -175,24 +170,33 @@
   });
 
   /* ——— посилання з текстів: #w-слово ——— */
-  function gotoHash() {
+  function hashWord() {
     var id = (location.hash || "").slice(1);
-    if (!id) return;
-    var el = document.getElementById(id);
+    return id ? all.filter(function (w) { return w.id === id; })[0] : null;
+  }
+  function gotoHash() {
+    var w = hashWord();
+    if (!w) return;
+    var el = document.getElementById(w.id);
     if (!el) return;
     Array.prototype.forEach.call(document.querySelectorAll(".word.is-target"), function (x) { x.classList.remove("is-target"); });
     el.classList.add("is-target");
     if (prefs.veil) unveil(el);
     el.scrollIntoView({ block: "center", behavior: L.reduced ? "auto" : "smooth" });
   }
-  window.addEventListener("hashchange", function () {
-    state.cat = "all"; prefs.status = "all"; prefs.set = "all"; state.q = ""; elQ.value = "";
-    renderChips(); syncSeg(); render(); gotoHash();
-  });
+  function showFromHash() {
+    var w = hashWord();
+    state.cat = "all"; prefs.status = "all"; state.q = ""; elQ.value = "";
+    if (w && !w.core) prefs.set = "all"; // слово з розширеного словника
+    renderTopics(); syncControls(); updateLabel(); render(); gotoHash();
+  }
+  window.addEventListener("hashchange", showFromHash);
 
-  renderChips();
-  syncSeg();
-  updateTally();
+  var first = hashWord();
+  if (first && !first.core) prefs.set = "all";
+  renderTopics();
+  syncControls();
+  updateLabel();
   render();
   gotoHash();
 })();

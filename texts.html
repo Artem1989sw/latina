@@ -33,31 +33,23 @@
         <noscript><p class="muted">Для читання текстів потрібен JavaScript.</p></noscript>
 
         <div class="toolbar">
-          <div class="search" role="search">
-            <label class="sr-only" for="q">Пошук за автором, назвою або словом</label>
-            <input class="field" id="q" type="search" placeholder="Пошук: автор, слово, латиною чи українською" autocomplete="off">
+          <div class="bar">
+            <div class="search" role="search">
+              <label class="sr-only" for="q">Пошук за автором, назвою або словом</label>
+              <input class="field" id="q" type="search" placeholder="Пошук: автор, слово, латиною чи українською" autocomplete="off">
+            </div>
+            <label class="sr-only" for="genre">Жанр</label>
+            <select class="field select" id="genre"></select>
           </div>
-          <div class="chips" id="chips" role="group" aria-label="Жанр"></div>
-          <div class="options">
-            <div class="grp"><span id="lblPron">Вимова</span>
-              <div class="seg" role="group" aria-labelledby="lblPron">
-                <button type="button" data-k="pron" data-v="off" aria-pressed="true">Вимкнено</button>
-                <button type="button" data-k="pron" data-v="classic" aria-pressed="false">Класична</button>
-                <button type="button" data-k="pron" data-v="church" aria-pressed="false">Церковна</button>
-              </div>
-            </div>
-            <div class="grp"><span id="lblVeil">Переклад</span>
-              <div class="seg" role="group" aria-labelledby="lblVeil">
-                <button type="button" data-k="veil" data-v="false" aria-pressed="true">Показано</button>
-                <button type="button" data-k="veil" data-v="true" aria-pressed="false">Приховано</button>
-              </div>
-            </div>
-            <div class="grp"><span id="lblKw">Знайомі слова</span>
-              <div class="seg" role="group" aria-labelledby="lblKw">
-                <button type="button" data-k="kw" data-v="true" aria-pressed="true">Підкреслено</button>
-                <button type="button" data-k="kw" data-v="false" aria-pressed="false">Ні</button>
-              </div>
-            </div>
+          <div class="bar">
+            <label class="inline" for="pron">Вимова</label>
+            <select class="field select select--sm" id="pron">
+              <option value="off">Без вимови</option>
+              <option value="classic">Класична</option>
+              <option value="church">Церковна</option>
+            </select>
+            <button class="btn" type="button" data-k="veil" aria-pressed="false">Сховати переклад</button>
+            <button class="btn" type="button" data-k="kw" aria-pressed="true">Підкреслювати знайомі слова</button>
           </div>
         </div>
 

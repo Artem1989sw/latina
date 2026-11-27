@@ -1,16 +1,17 @@
-/* Тексти: список, пошук, жанри, читання з перекладом, вимовою й знайомими словами. */
+/* Тексти: список, пошук, жанр, читання з перекладом, вимовою й знайомими словами. */
 (function () {
   "use strict";
   var L = window.Latina, $ = L.$, esc = L.esc;
 
   var texts = (window.LATIN_TEXTS || []).slice();
   var CATS = [
-    ["all", "Усі"], ["poetry", "Поезія"], ["prose", "Проза"], ["sayings", "Афоризми"],
+    ["all", "Усі жанри"], ["poetry", "Поезія"], ["prose", "Проза"], ["sayings", "Афоризми"],
     ["sacred", "Біблія й молитви"], ["hymns", "Гімни й пісні"], ["prof", "Право й медицина"]
   ];
   var ERAS = { antique: "Антична доба", late: "Пізня антична доба", medieval: "Середньовіччя", modern: "Новий час" };
 
-  var prefs = L.store.get("prefs", { pron: "off", veil: false, kw: true });
+  var saved = L.store.get("prefs", {});
+  var prefs = { pron: saved.pron || "off", veil: !!saved.veil, kw: saved.kw !== false };
   var state = { q: "", cat: "all", id: null };
 
   texts.forEach(function (t) {
@@ -19,7 +20,7 @@
   var byId = {};
   texts.forEach(function (t) { byId[t.id] = t; });
 
-  var elIndex = $("#index"), elReading = $("#reading"), elChips = $("#chips"), elQ = $("#q");
+  var elIndex = $("#index"), elReading = $("#reading"), elGenre = $("#genre"), elPron = $("#pron"), elQ = $("#q");
 
   function filtered() {
     var q = state.q.trim().toLowerCase();
@@ -30,12 +31,13 @@
 
   function isLatin(s) { return !/[А-Яа-яІіЇїЄєҐґ]/.test(s); }
 
-  /* ——— жанри ——— */
-  function renderChips() {
-    elChips.innerHTML = CATS.map(function (c) {
+  /* ——— жанри (випадаючий список) ——— */
+  function renderGenres() {
+    elGenre.innerHTML = CATS.map(function (c) {
       var n = c[0] === "all" ? texts.length : texts.filter(function (t) { return t.cat === c[0]; }).length;
-      return '<button type="button" class="chip" data-c="' + c[0] + '" aria-pressed="' + (state.cat === c[0]) + '">' + c[1] + "<small>" + n + "</small></button>";
+      return '<option value="' + c[0] + '">' + c[1] + " (" + n + ")</option>";
     }).join("");
+    elGenre.value = state.cat;
   }
 
   /* ——— список ——— */
@@ -43,7 +45,7 @@
     var list = filtered();
     $("#indexCount").textContent = list.length === texts.length ? "Усі тексти: " + texts.length + ". Прокрутіть список." : "Знайдено " + list.length + " з " + texts.length;
     if (!list.length) {
-      elIndex.innerHTML = '<li class="empty">Нічого не знайдено. Спробуйте інше слово або жанр «Усі».</li>';
+      elIndex.innerHTML = '<li class="empty">Нічого не знайдено. Спробуйте інше слово або «Усі жанри».</li>';
       return;
     }
     elIndex.innerHTML = list.map(function (t) {
@@ -102,28 +104,31 @@
   }
 
   /* ——— керування ——— */
-  function syncSeg() {
-    Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (b) {
-      var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
-      b.setAttribute("aria-pressed", String(String(prefs[k]) === v));
+  function syncControls() {
+    elPron.value = prefs.pron;
+    Array.prototype.forEach.call(document.querySelectorAll(".toolbar button[data-k]"), function (b) {
+      b.setAttribute("aria-pressed", String(!!prefs[b.getAttribute("data-k")]));
     });
   }
 
-  document.querySelector(".options").addEventListener("click", function (e) {
+  document.querySelector(".toolbar").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-k]");
     if (!b) return;
-    var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
-    prefs[k] = v === "true" ? true : v === "false" ? false : v;
+    var k = b.getAttribute("data-k");
+    prefs[k] = !prefs[k];
     L.store.set("prefs", prefs);
-    syncSeg();
+    syncControls();
     render(state.id);
   });
 
-  elChips.addEventListener("click", function (e) {
-    var b = e.target.closest(".chip");
-    if (!b) return;
-    state.cat = b.getAttribute("data-c");
-    renderChips();
+  elPron.addEventListener("change", function () {
+    prefs.pron = elPron.value;
+    L.store.set("prefs", prefs);
+    render(state.id);
+  });
+
+  elGenre.addEventListener("change", function () {
+    state.cat = elGenre.value;
     renderIndex();
   });
 
@@ -165,7 +170,7 @@
 
   var last = L.store.get("last", null);
   var startId = fromHash() || (last && byId[last.id] ? last.id : texts[0].id);
-  renderChips();
-  syncSeg();
+  renderGenres();
+  syncControls();
   render(startId);
 })();
