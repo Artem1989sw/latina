@@ -238,7 +238,7 @@
   function getLexicon() {
     if (lexicon) return lexicon;
     lexicon = {};
-    (window.LATIN_WORDS || []).forEach(function (cat) {
+    (window.LATIN_WORDS || []).concat(window.LATIN_WORDS_EXTRA || []).forEach(function (cat) {
       cat.items.forEach(function (it) {
         var rec = { id: wordId(it[0]), lem: it[0].split(",")[0], mean: it[1] };
         formsOf(it[0]).forEach(function (f) { if (!lexicon[f]) lexicon[f] = rec; });
@@ -274,11 +274,12 @@
   /* ——— Лічильники з даних ——— */
   function fillCounts() {
     var texts = window.LATIN_TEXTS || [];
-    var words = 0;
-    (window.LATIN_WORDS || []).forEach(function (c) { words += c.items.length; });
+    var core = 0, extra = 0;
+    (window.LATIN_WORDS || []).forEach(function (c) { core += c.items.length; });
+    (window.LATIN_WORDS_EXTRA || []).forEach(function (c) { extra += c.items.length; });
     var sayings = 0;
     texts.forEach(function (t) { if (t.form === "list") sayings += t.lines.length; });
-    var map = { texts: texts.length, words: words, sayings: sayings };
+    var map = { texts: texts.length, words: core + extra, corewords: core, sayings: sayings };
     $$("[data-count]").forEach(function (el) {
       var v = map[el.getAttribute("data-count")];
       if (v) el.textContent = v;

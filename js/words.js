@@ -3,16 +3,22 @@
   "use strict";
   var L = window.Latina, $ = L.$, esc = L.esc;
 
+  // основні 300 слів і розширений словник
+  var CATS = [];
+  window.LATIN_WORDS.forEach(function (c) { CATS.push({ id: c.id, name: c.name, items: c.items, core: true }); });
+  (window.LATIN_WORDS_EXTRA || []).forEach(function (c) { CATS.push({ id: c.id, name: c.name, items: c.items, core: false }); });
+
   var all = [];
-  window.LATIN_WORDS.forEach(function (c) {
+  CATS.forEach(function (c) {
     c.items.forEach(function (it) {
-      all.push({ id: L.wordId(it[0]), lem: it[0], mean: it[1], deriv: it[2], cat: c.id, catName: c.name });
+      all.push({ id: L.wordId(it[0]), lem: it[0], mean: it[1], deriv: it[2], cat: c.id, catName: c.name, core: c.core });
     });
   });
 
   var learned = {};
   L.store.get("learned", []).forEach(function (id) { learned[id] = true; });
-  var prefs = L.store.get("wprefs", { veil: false, sort: "topic", status: "all" });
+  var prefs = L.store.get("wprefs", { veil: false, sort: "topic", status: "all", set: "all" });
+  prefs.set = prefs.set || "all";
   var state = { q: "", cat: "all", seed: 1 };
   var revealed = {};
 
@@ -48,6 +54,8 @@
   function visible() {
     var q = state.q.trim().toLowerCase();
     return all.filter(function (w) {
+      if (prefs.set === "core" && !w.core) return false;
+      if (prefs.set === "extra" && w.core) return false;
       if (state.cat !== "all" && w.cat !== state.cat) return false;
       if (prefs.status === "learned" && !learned[w.id]) return false;
       if (prefs.status === "learning" && learned[w.id]) return false;
@@ -79,7 +87,7 @@
     }
     if (prefs.sort === "topic") {
       var html = "";
-      window.LATIN_WORDS.forEach(function (c) {
+      CATS.forEach(function (c) {
         var items = list.filter(function (w) { return w.cat === c.id; });
         if (!items.length) return;
         html += '<section class="wgroup" aria-labelledby="g-' + c.id + '"><h3 id="g-' + c.id + '">' + esc(c.name) +
@@ -95,9 +103,13 @@
   }
 
   /* ——— теми ——— */
+  function inSet(c) { return prefs.set === "all" || (prefs.set === "core" ? c.core : !c.core); }
   function renderChips() {
-    var html = '<button type="button" class="chip" data-c="all" aria-pressed="' + (state.cat === "all") + '">Усі<small>' + all.length + "</small></button>";
-    window.LATIN_WORDS.forEach(function (c) {
+    var cats = CATS.filter(inSet);
+    var total = 0;
+    cats.forEach(function (c) { total += c.items.length; });
+    var html = '<button type="button" class="chip" data-c="all" aria-pressed="' + (state.cat === "all") + '">Усі<small>' + total + "</small></button>";
+    cats.forEach(function (c) {
       html += '<button type="button" class="chip" data-c="' + c.id + '" aria-pressed="' + (state.cat === c.id) + '">' + esc(c.name) + "<small>" + c.items.length + "</small></button>";
     });
     elChips.innerHTML = html;
@@ -122,6 +134,7 @@
     var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
     prefs[k] = v === "true" ? true : v === "false" ? false : v;
     if (k === "veil") revealed = {};
+    if (k === "set") { state.cat = "all"; renderChips(); }
     L.store.set("wprefs", prefs);
     syncSeg();
     render();
@@ -173,7 +186,7 @@
     el.scrollIntoView({ block: "center", behavior: L.reduced ? "auto" : "smooth" });
   }
   window.addEventListener("hashchange", function () {
-    state.cat = "all"; prefs.status = "all"; state.q = ""; elQ.value = "";
+    state.cat = "all"; prefs.status = "all"; prefs.set = "all"; state.q = ""; elQ.value = "";
     renderChips(); syncSeg(); render(); gotoHash();
   });
 
