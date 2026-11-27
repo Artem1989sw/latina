@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Латина: алфавіт, відомі тексти і 300 слів</title>
+  <meta name="description" content="Латинська мова українською: алфавіт з вимовою, відомі тексти з перекладом рядок за рядком і 300 найвідоміших слів.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#17100a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317100a'/%3E%3Cpath d='M11 6V25H23' fill='none' stroke='%23f0e1ba' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">До змісту</a>
+
+  <div class="tablet">
+    <header class="spine">
+      <a class="brand" href="index.html" aria-label="Латина — на головну" aria-current="page"><span data-glyph-inline="Latina">Latina</span></a>
+      <nav class="leaves" aria-label="Розділи">
+        <a class="leaf" href="alphabet.html"><span class="num" aria-hidden="true">I</span>Алфавіт</a>
+        <a class="leaf" href="texts.html"><span class="num" aria-hidden="true">II</span>Тексти</a>
+        <a class="leaf" href="words.html"><span class="num" aria-hidden="true">III</span>Слова</a>
+      </nav>
+      <a class="bookmark" id="bookmark" href="texts.html" hidden></a>
+    </header>
+
+    <div class="wax">
+      <main id="main" class="page">
+
+        <div class="hero">
+          <div>
+            <h1 class="display" data-glyphs="Lingua|Latina">Lingua Latina: латинська мова</h1>
+            <p class="lede">Латина без пилу: алфавіт із вимовою, <span data-count="texts">50</span> відомих текстів із перекладом під кожним рядком і <span data-count="words">300</span> слів, які варто знати.</p>
+
+            <ul class="paths" role="list">
+              <li>
+                <a href="alphabet.html">
+                  <span class="n" aria-hidden="true">I</span>
+                  <span class="name la">Alphabetum</span>
+                  <span class="what">Алфавіт: 26 літер, класична й церковна вимова, римські цифри, вправа стилусом.</span>
+                  <svg class="arr" viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6H26M21 1l5 5-5 5"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="texts.html">
+                  <span class="n" aria-hidden="true">II</span>
+                  <span class="name la">Textus</span>
+                  <span class="what"><span data-count="texts">50</span> текстів і добірок: Вергілій, Цицерон, Катулл, Вульгата, «Gaudeamus». Оригінал і переклад поруч.</span>
+                  <svg class="arr" viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6H26M21 1l5 5-5 5"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="words.html">
+                  <span class="n" aria-hidden="true">III</span>
+                  <span class="name la">Verba</span>
+                  <span class="what"><span data-count="words">300</span> слів за темами: значення, форми й споріднені українські слова. Режим самоперевірки.</span>
+                  <svg class="arr" viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6H26M21 1l5 5-5 5"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <section class="pad" aria-label="Воскова дощечка для вправи">
+            <p class="model la" lang="la">Nulla dies sine linea.</p>
+            <p class="copy">Жодного дня без лінії.</p>
+            <p class="source">Пліній Старший, «Природнича історія» 35.84, про художника Апеллеса.</p>
+            <div class="pad-board" id="board">
+              <canvas id="padCanvas" role="img" aria-label="Воскова дощечка: проведіть стилусом, щоб переписати рядок"></canvas>
+              <p class="hint">Обведіть зразок стилусом</p>
+            </div>
+            <div class="pad-foot">
+              <button class="btn" id="smooth" type="button">Згладити віск</button>
+              <span class="muted">Так стирали записи: розрівнювали віск плоским кінцем стилуса.</span>
+            </div>
+          </section>
+        </div>
+
+        <h2 class="h2">Один рядок: що ви побачите під кожним уривком</h2>
+        <dl class="anatomy">
+          <dt>Латиною</dt>
+          <dd class="l-la la" lang="la" id="anLa">Gallia est omnis divisa in partes tres</dd>
+          <dt>Читається (класична)</dt>
+          <dd class="l-rd" id="anCl"></dd>
+          <dt>Читається (церковна)</dt>
+          <dd class="l-rd" id="anCh"></dd>
+          <dt>Українською</dt>
+          <dd class="l-uk" id="anUk">Уся Галлія поділена на три частини</dd>
+        </dl>
+        <p class="anatomy-note">Підкреслені слова є серед 300 найвідоміших: натисніть слово, і сторінка «Слова» покаже, що воно означає і які українські слова від нього походять. <a href="texts.html#caesar-bg-1">Прочитати цей уривок з Цезаря повністю</a>.</p>
+
+        <h2 class="h2">Коротка історія латини</h2>
+        <ol class="era">
+          <li>
+            <span class="when">VII–VI ст. до н. е.</span>
+            <p>Найдавніші написи. Латина — мова невеликої громади на Тибрі, у Лації (Latium), звідки й назва.</p>
+          </li>
+          <li>
+            <span class="when">III–I ст. до н. е.</span>
+            <p>Республіка. <strong>Плавт і Теренцій</strong> пишуть комедії, <strong>Цицерон</strong> створює літературну прозу, <strong>Цезар</strong> — «Записки про Галльську війну».</p>
+          </li>
+          <li>
+            <span class="when">I ст. до н. е. – I ст. н. е.</span>
+            <p>«Золота латина»: <strong>Вергілій, Горацій, Овідій, Лівій</strong>. Саме за їхньою мовою пізніше вчили латину.</p>
+          </li>
+          <li>
+            <span class="when">I–II ст. н. е.</span>
+            <p>«Срібна латина»: <strong>Сенека, Тацит, Ювенал, Марціал</strong>. Імперія сягає Дунаю й берегів Чорного моря.</p>
+          </li>
+          <li>
+            <span class="when">IV–V ст.</span>
+            <p><strong>Ієронім</strong> перекладає Біблію (Вульгата), <strong>Августин</strong> пише «Сповідь». Розмовна латина поволі розпадається на італійську, французьку, іспанську, румунську.</p>
+          </li>
+          <li>
+            <span class="when">V–XV ст.</span>
+            <p>Середньовіччя. Латина — мова церкви, університетів, законів і науки по всій Європі; нею співають гімни й студентські пісні.</p>
+          </li>
+          <li>
+            <span class="when">XVI–XVIII ст.</span>
+            <p>Нова латина: <strong>Декарт, Ньютон, Лінней</strong> пишуть наукові праці латиною. У Києво-Могилянській колегії вчать латинською мовою.</p>
+          </li>
+          <li>
+            <span class="when">Сьогодні</span>
+            <p>Мова Ватикану, назв рослин і тварин, анатомії та рецептів, юридичних формул. Сотні українських слів — латинського походження.</p>
+          </li>
+        </ol>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p>Усі латинські оригінали — суспільне надбання. Переклади підрядкові, авторські: вони допомагають розібрати текст і не замінюють літературного перекладу.</p>
+  </footer>
+
+  <script src="js/data-words.js"></script>
+  <script src="js/data-texts-1.js"></script>
+  <script src="js/data-texts-2.js"></script>
+  <script src="js/data-texts-3.js"></script>
+  <script src="js/translit.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

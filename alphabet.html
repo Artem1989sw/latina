@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Латинський алфавіт і вимова: Латина</title>
+  <meta name="description" content="Латинський алфавіт: 23 класичні літери та три пізніші, класична й церковна вимова, дифтонги, наголос, римські цифри.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#17100a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317100a'/%3E%3Cpath d='M11 6V25H23' fill='none' stroke='%23f0e1ba' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="alphabet">
+  <a class="skip" href="#main">До змісту</a>
+
+  <div class="tablet">
+    <header class="spine">
+      <a class="brand" href="index.html" aria-label="Латина — на головну"><span data-glyph-inline="Latina">Latina</span></a>
+      <nav class="leaves" aria-label="Розділи">
+        <a class="leaf" href="alphabet.html" aria-current="page"><span class="num" aria-hidden="true">I</span>Алфавіт</a>
+        <a class="leaf" href="texts.html"><span class="num" aria-hidden="true">II</span>Тексти</a>
+        <a class="leaf" href="words.html"><span class="num" aria-hidden="true">III</span>Слова</a>
+      </nav>
+      <a class="bookmark" id="bookmark" href="texts.html" hidden></a>
+    </header>
+
+    <div class="wax">
+      <main id="main" class="page">
+
+        <h1 class="display display--page" data-glyphs="Alphabetum">Alphabetum: латинський алфавіт</h1>
+        <p class="lede">Класична латина мала 23 літери. Сучасний латинський алфавіт має 26: літери J, U і W з’явилися пізніше. Оберіть літеру, щоб побачити, як її читали римляни й як читають у церкві.</p>
+
+        <noscript><p class="muted">Для вибору літер і вправ потрібен JavaScript.</p></noscript>
+
+        <section aria-labelledby="h-letters">
+          <h2 class="h2" id="h-letters">Літери</h2>
+          <div class="alpha-layout">
+            <div>
+              <ul class="letter-grid" id="letterGrid" role="list"></ul>
+              <p class="legend">Пунктирна рамка — літери, яких не було в класичній латині. Позначка «грецька» — літери, що прийшли із запозиченими грецькими словами.</p>
+            </div>
+
+            <aside class="detail" aria-label="Подробиці про літеру">
+              <div class="detail-main">
+                <div class="big" id="dBig" aria-hidden="true"></div>
+                <dl aria-live="polite">
+                  <dt>Літера</dt>
+                  <dd id="dLetter"></dd>
+                  <dt>Класична вимова</dt>
+                  <dd id="dClass"></dd>
+                  <dt>Церковна вимова</dt>
+                  <dd id="dChurch"></dd>
+                  <dt>Приклад</dt>
+                  <dd class="ex la" id="dEx" lang="la"></dd>
+                </dl>
+              </div>
+              <div class="pad">
+                <p class="h3">Обведіть літеру стилусом</p>
+                <div class="pad-board" id="board2">
+                  <canvas id="padCanvas2" role="img" aria-label="Воскова дощечка: обведіть літеру пунктиром"></canvas>
+                </div>
+                <div class="pad-foot">
+                  <button class="btn" id="smooth2" type="button">Згладити віск</button>
+                  <span class="muted">Мишею чи пальцем.</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section aria-labelledby="h-digraphs">
+          <h2 class="h2" id="h-digraphs">Сполучення літер</h2>
+          <div class="table-wrap">
+            <table class="rules">
+              <caption class="sr-only">Читання латинських сполучень літер у класичній та церковній вимові</caption>
+              <thead><tr><th scope="col">Сполучення</th><th scope="col">Класична</th><th scope="col">Церковна</th><th scope="col">Приклад</th></tr></thead>
+              <tbody id="digraphs"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="h-stress">
+          <h2 class="h2" id="h-stress">Наголос</h2>
+          <ul class="stress" id="stress" role="list"></ul>
+        </section>
+
+        <section aria-labelledby="h-reader">
+          <h2 class="h2" id="h-reader">Прочитайте самі</h2>
+          <div class="reader">
+            <div>
+              <label for="rdIn">Латинський текст</label>
+              <textarea class="field la" id="rdIn" lang="la" spellcheck="false" rows="3">Veni, vidi, vici.</textarea>
+              <div class="samples" role="group" aria-label="Приклади для читання">
+                <button class="btn" type="button" data-s="Veni, vidi, vici.">Veni, vidi, vici</button>
+                <button class="btn" type="button" data-s="Gaudeamus igitur, iuvenes dum sumus.">Gaudeamus igitur</button>
+                <button class="btn" type="button" data-s="Cogito, ergo sum.">Cogito, ergo sum</button>
+                <button class="btn" type="button" data-s="Gloria in excelsis Deo.">Gloria in excelsis</button>
+              </div>
+            </div>
+            <div class="out" aria-live="polite">
+              <p><strong>Класична вимова</strong><span id="rdCl"></span></p>
+              <p><strong>Церковна вимова</strong><span id="rdCh"></span></p>
+              <p class="muted">Це спрощена транскрипція українськими літерами. Наголос і довжину голосних не позначено.</p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="h-num">
+          <h2 class="h2" id="h-num">Римські цифри</h2>
+          <div class="numerals">
+            <div>
+              <ul class="numtable" id="numtable" role="list"></ul>
+              <p class="muted">Менша цифра перед більшою віднімається: IV — 4, IX — 9, XL — 40, CM — 900. Найбільше число в цій вправі — 3999.</p>
+            </div>
+            <div class="conv">
+              <div class="row">
+                <label for="numIn">Число</label>
+                <input class="field" id="numIn" type="number" min="1" max="3999" value="2026" inputmode="numeric">
+                <span aria-hidden="true">→</span>
+                <output id="numOut" for="numIn" class="la"></output>
+              </div>
+              <div class="row">
+                <label for="romIn">Римський запис</label>
+                <input class="field la" id="romIn" type="text" value="MMXXVI" autocapitalize="characters" spellcheck="false">
+                <span aria-hidden="true">→</span>
+                <output id="romOut" for="romIn"></output>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p>Усі латинські оригінали — суспільне надбання. Переклади підрядкові, авторські: вони допомагають розібрати текст і не замінюють літературного перекладу.</p>
+  </footer>
+
+  <script src="js/data-words.js"></script>
+  <script src="js/data-texts-1.js"></script>
+  <script src="js/data-texts-2.js"></script>
+  <script src="js/data-texts-3.js"></script>
+  <script src="js/data-alphabet.js"></script>
+  <script src="js/translit.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/alphabet.js"></script>
+</body>
+</html>

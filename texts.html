@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Відомі латинські тексти з перекладом: Латина</title>
+  <meta name="description" content="Відомі латинські тексти й афоризми: Вергілій, Цицерон, Катулл, Горацій, Вульгата, Gaudeamus. Оригінал із перекладом під кожним рядком і вимовою.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#17100a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317100a'/%3E%3Cpath d='M11 6V25H23' fill='none' stroke='%23f0e1ba' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="texts">
+  <a class="skip" href="#main">До змісту</a>
+
+  <div class="tablet">
+    <header class="spine">
+      <a class="brand" href="index.html" aria-label="Латина — на головну"><span data-glyph-inline="Latina">Latina</span></a>
+      <nav class="leaves" aria-label="Розділи">
+        <a class="leaf" href="alphabet.html"><span class="num" aria-hidden="true">I</span>Алфавіт</a>
+        <a class="leaf" href="texts.html" aria-current="page"><span class="num" aria-hidden="true">II</span>Тексти</a>
+        <a class="leaf" href="words.html"><span class="num" aria-hidden="true">III</span>Слова</a>
+      </nav>
+      <a class="bookmark" id="bookmark" href="texts.html" hidden></a>
+    </header>
+
+    <div class="wax">
+      <main id="main" class="page">
+
+        <h1 class="display display--page" data-glyphs="Textus">Textus: відомі тексти</h1>
+        <p class="lede">Добірка найвідоміших латинських текстів: <span data-count="texts">50</span> уривків і добірок, серед них понад <span data-count="sayings">80</span> окремих висловів. Під кожним рядком оригіналу — український переклад.</p>
+
+        <noscript><p class="muted">Для читання текстів потрібен JavaScript.</p></noscript>
+
+        <div class="toolbar">
+          <div class="search" role="search">
+            <label class="sr-only" for="q">Пошук за автором, назвою або словом</label>
+            <input class="field" id="q" type="search" placeholder="Пошук: автор, слово, латиною чи українською" autocomplete="off">
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Жанр"></div>
+          <div class="options">
+            <div class="grp"><span id="lblPron">Вимова</span>
+              <div class="seg" role="group" aria-labelledby="lblPron">
+                <button type="button" data-k="pron" data-v="off" aria-pressed="true">Вимкнено</button>
+                <button type="button" data-k="pron" data-v="classic" aria-pressed="false">Класична</button>
+                <button type="button" data-k="pron" data-v="church" aria-pressed="false">Церковна</button>
+              </div>
+            </div>
+            <div class="grp"><span id="lblVeil">Переклад</span>
+              <div class="seg" role="group" aria-labelledby="lblVeil">
+                <button type="button" data-k="veil" data-v="false" aria-pressed="true">Показано</button>
+                <button type="button" data-k="veil" data-v="true" aria-pressed="false">Приховано</button>
+              </div>
+            </div>
+            <div class="grp"><span id="lblKw">Знайомі слова</span>
+              <div class="seg" role="group" aria-labelledby="lblKw">
+                <button type="button" data-k="kw" data-v="true" aria-pressed="true">Підкреслено</button>
+                <button type="button" data-k="kw" data-v="false" aria-pressed="false">Ні</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="texts-layout" id="layout">
+          <nav class="index" aria-label="Список текстів"><p class="index-count" id="indexCount" aria-live="polite"></p><ul id="index" role="list"></ul></nav>
+          <article class="reading" id="reading" tabindex="-1" aria-live="polite"></article>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p>Усі латинські оригінали — суспільне надбання. Переклади підрядкові, авторські: вони допомагають розібрати текст і не замінюють літературного перекладу.</p>
+  </footer>
+
+  <script src="js/data-words.js"></script>
+  <script src="js/data-texts-1.js"></script>
+  <script src="js/data-texts-2.js"></script>
+  <script src="js/data-texts-3.js"></script>
+  <script src="js/translit.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/texts.js"></script>
+</body>
+</html>

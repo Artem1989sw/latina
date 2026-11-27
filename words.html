@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>300 латинських слів: Латина</title>
+  <meta name="description" content="300 найвідоміших латинських слів за темами: значення, форми та споріднені українські слова. Режим самоперевірки та відмітки про вивчене.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#17100a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317100a'/%3E%3Cpath d='M11 6V25H23' fill='none' stroke='%23f0e1ba' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="words">
+  <a class="skip" href="#main">До змісту</a>
+
+  <div class="tablet">
+    <header class="spine">
+      <a class="brand" href="index.html" aria-label="Латина — на головну"><span data-glyph-inline="Latina">Latina</span></a>
+      <nav class="leaves" aria-label="Розділи">
+        <a class="leaf" href="alphabet.html"><span class="num" aria-hidden="true">I</span>Алфавіт</a>
+        <a class="leaf" href="texts.html"><span class="num" aria-hidden="true">II</span>Тексти</a>
+        <a class="leaf" href="words.html" aria-current="page"><span class="num" aria-hidden="true">III</span>Слова</a>
+      </nav>
+      <a class="bookmark" id="bookmark" href="texts.html" hidden></a>
+    </header>
+
+    <div class="wax">
+      <main id="main" class="page">
+
+        <h1 class="display display--page" data-glyphs="Verba">Verba: 300 слів</h1>
+        <p class="lede"><span data-count="words">300</span> латинських слів, які впізнає кожен: від <span class="la" lang="la">homo</span> до <span class="la" lang="la">nunc</span>. Біля кожного — значення й українські слова, що від нього походять. Відмічайте вивчене: зарубки зберігаються в цьому браузері.</p>
+
+        <noscript><p class="muted">Для списку слів потрібен JavaScript.</p></noscript>
+
+        <div class="tally-wrap">
+          <ul class="tally" id="tally" aria-hidden="true"></ul>
+          <p class="tally-label" id="tallyLabel" aria-live="polite"></p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search" role="search">
+            <label class="sr-only" for="q">Пошук слова</label>
+            <input class="field" id="q" type="search" placeholder="Пошук: латинське слово, значення або споріднене слово" autocomplete="off">
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Тема"></div>
+          <div class="options">
+            <div class="grp"><span id="lblStatus">Показати</span>
+              <div class="seg" role="group" aria-labelledby="lblStatus">
+                <button type="button" data-k="status" data-v="all" aria-pressed="true">Усі</button>
+                <button type="button" data-k="status" data-v="learning" aria-pressed="false">Вивчаю</button>
+                <button type="button" data-k="status" data-v="learned" aria-pressed="false">Вивчено</button>
+              </div>
+            </div>
+            <div class="grp"><span id="lblSort">Порядок</span>
+              <div class="seg" role="group" aria-labelledby="lblSort">
+                <button type="button" data-k="sort" data-v="topic" aria-pressed="true">За темами</button>
+                <button type="button" data-k="sort" data-v="alpha" aria-pressed="false">За абеткою</button>
+                <button type="button" data-k="sort" data-v="random" aria-pressed="false">Випадково</button>
+              </div>
+            </div>
+            <div class="grp"><span id="lblVeil">Переклад</span>
+              <div class="seg" role="group" aria-labelledby="lblVeil">
+                <button type="button" data-k="veil" data-v="false" aria-pressed="true">Показано</button>
+                <button type="button" data-k="veil" data-v="true" aria-pressed="false">Самоперевірка</button>
+              </div>
+            </div>
+            <button class="btn" id="shuffle" type="button" hidden>Перемішати</button>
+          </div>
+        </div>
+
+        <div id="list"></div>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p>Усі латинські оригінали — суспільне надбання. Переклади підрядкові, авторські: вони допомагають розібрати текст і не замінюють літературного перекладу.</p>
+  </footer>
+
+  <script src="js/data-words.js"></script>
+  <script src="js/data-texts-1.js"></script>
+  <script src="js/data-texts-2.js"></script>
+  <script src="js/data-texts-3.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/words.js"></script>
+</body>
+</html>
